@@ -1,0 +1,112 @@
+{
+  "name": "ParkingAlert",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID del usuario que crea la alerta"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email del usuario que crea la alerta"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Nombre del usuario"
+    },
+    "user_photo": {
+      "type": "string",
+      "description": "Foto del usuario"
+    },
+    "car_brand": {
+      "type": "string"
+    },
+    "car_model": {
+      "type": "string"
+    },
+    "car_color": {
+      "type": "string"
+    },
+    "car_plate": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitud de la ubicaci\u00f3n"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitud de la ubicaci\u00f3n"
+    },
+    "address": {
+      "type": "string",
+      "description": "Direcci\u00f3n del aparcamiento"
+    },
+    "price": {
+      "type": "number",
+      "description": "Precio en euros"
+    },
+    "available_in_minutes": {
+      "type": "number",
+      "description": "Minutos hasta desaparcar"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Momento en que expira la alerta"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "reserved",
+        "completed",
+        "cancelled",
+        "expired"
+      ],
+      "default": "active"
+    },
+    "cancel_reason": {
+      "type": "string",
+      "description": "Raz\u00f3n de cancelaci\u00f3n (e.g. 'me_fui')"
+    },
+    "reserved_by_id": {
+      "type": "string",
+      "description": "ID del usuario que reserv\u00f3"
+    },
+    "reserved_by_email": {
+      "type": "string",
+      "description": "Email del usuario que reserv\u00f3"
+    },
+    "reserved_by_name": {
+      "type": "string"
+    },
+    "reserved_by_car": {
+      "type": "string",
+      "description": "Descripci\u00f3n del coche del comprador"
+    },
+    "reserved_by_plate": {
+      "type": "string"
+    },
+    "reserved_by_photo": {
+      "type": "string"
+    },
+    "reserved_by_car_color": {
+      "type": "string"
+    },
+    "allow_phone_calls": {
+      "type": "boolean",
+      "default": false
+    },
+    "phone": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "latitude",
+    "longitude",
+    "price",
+    "available_in_minutes"
+  ]
+}

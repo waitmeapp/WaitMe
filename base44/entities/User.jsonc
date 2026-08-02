@@ -1,0 +1,68 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "phone": {
+      "type": "string",
+      "description": "N\u00famero de tel\u00e9fono"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL de la foto de perfil"
+    },
+    "car_brand": {
+      "type": "string",
+      "description": "Marca del coche"
+    },
+    "car_model": {
+      "type": "string",
+      "description": "Modelo del coche"
+    },
+    "car_color": {
+      "type": "string",
+      "enum": [
+        "negro",
+        "blanco",
+        "gris",
+        "rojo",
+        "azul",
+        "verde",
+        "amarillo",
+        "naranja",
+        "morado",
+        "marron"
+      ],
+      "description": "Color del coche"
+    },
+    "car_plate": {
+      "type": "string",
+      "description": "Matr\u00edcula del coche"
+    },
+    "credits": {
+      "type": "number",
+      "default": 0,
+      "description": "Cr\u00e9ditos disponibles en euros"
+    },
+    "allow_phone_calls": {
+      "type": "boolean",
+      "default": false,
+      "description": "Permite llamadas telef\u00f3nicas"
+    },
+    "rating": {
+      "type": "number",
+      "default": 5,
+      "description": "Valoraci\u00f3n del usuario"
+    },
+    "total_transactions": {
+      "type": "number",
+      "default": 0,
+      "description": "Total de transacciones realizadas"
+    }
+  },
+  "required": [
+    "car_brand",
+    "car_model",
+    "car_color",
+    "car_plate"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "alert_id": {
+      "type": "string",
+      "description": "ID de la alerta de parking"
+    },
+    "seller_id": {
+      "type": "string",
+      "description": "ID del vendedor (quien desaparca)"
+    },
+    "seller_name": {
+      "type": "string"
+    },
+    "buyer_id": {
+      "type": "string",
+      "description": "ID del comprador (quien quiere aparcar)"
+    },
+    "buyer_name": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Cantidad total pagada"
+    },
+    "seller_earnings": {
+      "type": "number",
+      "description": "Lo que gana el vendedor (67%)"
+    },
+    "platform_fee": {
+      "type": "number",
+      "description": "Comisi\u00f3n de la plataforma (33%)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "refunded"
+      ],
+      "default": "pending"
+    },
+    "address": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "alert_id",
+    "seller_id",
+    "buyer_id",
+    "amount"
+  ]
+}

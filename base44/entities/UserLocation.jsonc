@@ -1,0 +1,41 @@
+{
+  "name": "UserLocation",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID del usuario"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "alert_id": {
+      "type": "string",
+      "description": "ID de la alerta relacionada"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "heading": {
+      "type": "number",
+      "description": "Direcci\u00f3n en grados (0-360)"
+    },
+    "speed": {
+      "type": "number",
+      "description": "Velocidad en m/s"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Si est\u00e1 activamente navegando"
+    }
+  },
+  "required": [
+    "user_id",
+    "latitude",
+    "longitude"
+  ]
+}

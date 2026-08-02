@@ -1,0 +1,59 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "reservation_request",
+        "reservation_accepted",
+        "reservation_rejected",
+        "buyer_nearby",
+        "payment_completed"
+      ],
+      "description": "Tipo de notificaci\u00f3n"
+    },
+    "recipient_id": {
+      "type": "string",
+      "description": "ID del usuario que recibe la notificaci\u00f3n"
+    },
+    "recipient_email": {
+      "type": "string"
+    },
+    "sender_id": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "sender_photo": {
+      "type": "string"
+    },
+    "alert_id": {
+      "type": "string",
+      "description": "ID de la alerta relacionada"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "rejected",
+        "completed"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "type",
+    "recipient_id",
+    "alert_id"
+  ]
+}

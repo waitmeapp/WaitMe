@@ -1,0 +1,51 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "participant1_id": {
+      "type": "string",
+      "description": "ID del primer participante"
+    },
+    "participant1_name": {
+      "type": "string"
+    },
+    "participant1_photo": {
+      "type": "string"
+    },
+    "participant2_id": {
+      "type": "string",
+      "description": "ID del segundo participante"
+    },
+    "participant2_name": {
+      "type": "string"
+    },
+    "participant2_photo": {
+      "type": "string"
+    },
+    "alert_id": {
+      "type": "string",
+      "description": "ID de la alerta relacionada (opcional)"
+    },
+    "last_message_text": {
+      "type": "string"
+    },
+    "last_message_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "unread_count_p1": {
+      "type": "number",
+      "default": 0,
+      "description": "Mensajes no le\u00eddos por participante 1"
+    },
+    "unread_count_p2": {
+      "type": "number",
+      "default": 0,
+      "description": "Mensajes no le\u00eddos por participante 2"
+    }
+  },
+  "required": [
+    "participant1_id",
+    "participant2_id"
+  ]
+}
