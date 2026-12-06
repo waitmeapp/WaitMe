@@ -82,6 +82,28 @@ export default function Login() {
   const [error, setError] = useState('');
   const { loginAsSimulatorTest } = useAuth();
 
+  // Solo en la app «WaitMe (pruebas)»: entrar como una de las personas inventadas
+  // (supabase/pruebas/seed_pruebas.sql). En la app real esta variable no existe.
+  const esPruebas = import.meta.env.VITE_ENTORNO === 'pruebas';
+  const loginPruebas = async (n) => {
+    setError('');
+    setLoading(true);
+    try {
+      const supabase = getSupabase();
+      if (!supabase) {
+        setError('Supabase no configurado. Revisa .env');
+        return;
+      }
+      const { error: e } = await supabase.auth.signInWithPassword({
+        email: `persona${String(n).padStart(2, '0')}@pruebas.waitme.invalid`,
+        password: 'pruebas1234',
+      });
+      if (e) setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleOAuthLogin = async (provider) => {
     setError('');
     setLoading(true);
@@ -205,6 +227,32 @@ export default function Login() {
             </svg>
             Continuar con Apple
           </button>
+
+          {esPruebas && (
+            <div className="pt-4">
+              <p className="text-gray-400 text-sm text-center mb-2">
+                Versión de pruebas: entra como una persona inventada
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  [1, 'Sofía (ofrece)'],
+                  [17, 'Jorge (busca)'],
+                  [2, 'Hugo (ofrece)'],
+                  [18, 'Lucía (busca)'],
+                ].map(([n, etiqueta]) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => loginPruebas(n)}
+                    disabled={loading}
+                    className="border border-purple-500 text-purple-300 hover:bg-purple-900/30 disabled:opacity-50 py-2.5 rounded-xl text-sm transition-colors"
+                  >
+                    {etiqueta}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {isSimulatorDevBuild() && (
             <button
